@@ -3,9 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import EscapingButton from '../components/EscapingButton';
 
-// ✏️ MUHAMMAD ASHAR — replace this placeholder with your personal message before deploying
 const LOVE_MESSAGE =
-  "[ Your personal message to Shanzay goes here, Muhammad Ashar. Make it count 💕 ]";
+  "Thank you for accepting my proposal 😅 and thank you for being the love of my life ❤️. I really do love you and want to spend the rest of my life with you 😘. In Sha Allah we will stay together forever and will explore the world and its wonders together 😍.";
 
 const JUDGE_LINES = [
   "Shanzay Malik — you have been found guilty.",
