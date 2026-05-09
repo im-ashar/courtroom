@@ -16,12 +16,13 @@ export default function QuizScreen({ onComplete }) {
   const currentQuestion = questions[currentIndex];
   const isLastQuestion = currentIndex === questions.length - 1;
 
-  const handleAnswer = useCallback((optIdx) => {
+  const handleAnswer = useCallback((optIdx, customText) => {
     if (selectedIndex !== null) return;
     setSelectedIndex(optIdx);
+    const answerText = customText ?? currentQuestion.options[optIdx];
     setCollectedAnswers((prev) => [
       ...prev,
-      { question: currentQuestion.question, answer: currentQuestion.options[optIdx] },
+      { question: currentQuestion.question, answer: answerText },
     ]);
     setShowReaction(true);
     setReactionDone(false);
