@@ -10,6 +10,7 @@ export default function QuizScreen({ onComplete }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [showReaction, setShowReaction] = useState(false);
   const [reactionDone, setReactionDone] = useState(false);
+  const [collectedAnswers, setCollectedAnswers] = useState([]);
   const reactionRef = useRef(null);
 
   const currentQuestion = questions[currentIndex];
@@ -18,13 +19,16 @@ export default function QuizScreen({ onComplete }) {
   const handleAnswer = useCallback((optIdx) => {
     if (selectedIndex !== null) return;
     setSelectedIndex(optIdx);
+    setCollectedAnswers((prev) => [
+      ...prev,
+      { question: currentQuestion.question, answer: currentQuestion.options[optIdx] },
+    ]);
     setShowReaction(true);
     setReactionDone(false);
-    // Scroll to judge reaction after a short delay to let it render
     setTimeout(() => {
       reactionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 150);
-  }, [selectedIndex]);
+  }, [selectedIndex, currentQuestion]);
 
   const handleReactionDone = useCallback(() => {
     setReactionDone(true);
@@ -33,7 +37,7 @@ export default function QuizScreen({ onComplete }) {
   const handleNext = useCallback(() => {
     if (!reactionDone) return;
     if (isLastQuestion) {
-      onComplete();
+      onComplete(collectedAnswers);
     } else {
       setCurrentIndex((i) => i + 1);
       setSelectedIndex(null);
